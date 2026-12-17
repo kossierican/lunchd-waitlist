@@ -75,7 +75,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .card{margin:10px 12px 0;border-radius:24px;background:linear-gradient(160deg,#fff1dc,var(--peach));padding:16px 14px 14px;position:relative;overflow:hidden;min-height:0}
 .card h4{margin:0;font-size:19px;line-height:1.05;letter-spacing:-.03em;width:55%}
 .card .pl{font-size:12px;font-weight:600;margin-top:8px}
-.card .walk{font-size:11px;color:var(--soft)}
+.card .walk{font-size:11px;color:var(--soft);display:flex;align-items:center;gap:3px;margin-top:2px}
+.card .walk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card .pr{font-size:20px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
 .card .pr small{font-size:10px;font-weight:600}
 .card img{position:absolute;right:-26px;top:34px;width:58%;border-radius:50%;mix-blend-mode:multiply}
@@ -95,6 +96,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .budget p b{color:var(--ink);font-size:11.5px;font-weight:800}
 .budget i{display:block;height:6px;border-radius:9px;background:#ece6da;overflow:hidden}
 .budget i::after{content:"";display:block;height:100%;width:58%;border-radius:9px;background:var(--basil)}
+.stats{position:absolute;left:0;right:0;bottom:68px}
 .tabs{position:absolute;left:12px;right:12px;bottom:12px;height:48px;border-radius:26px;background:#111;display:flex;justify-content:space-around;align-items:center}
 .tabs b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.tabs b.on{background:var(--basil);box-shadow:0 0 0 2px #3a8a64}
 .tabs svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -106,7 +108,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .phone{position:relative;right:auto;bottom:auto;left:min(40px,8vw);width:var(--pw)}
 .dee{--dw:clamp(130px,30vw,190px);left:max(0px,calc(50% + min(40px,8vw) - var(--pw)/2 - var(--dw)*.62));bottom:0;width:var(--dw)}
 .bubble{display:none}.sample{text-align:center}
-.hi{padding-top:10px}.hi b{font-size:20px}.lane{height:104px;margin-top:4px}.week{padding:5px 12px}.card{min-height:0;margin-top:8px;padding:12px 12px 12px}.card .pr{margin-top:8px}.card .btns{margin-top:8px}.card img{top:26px}.macros{margin-top:6px}.macros>div{padding:6px 8px}.budget{margin-top:6px}.tabs{bottom:8px;height:42px}.tabs b{width:30px;height:30px}
+.hi{padding-top:10px}.hi b{font-size:20px}.lane{height:104px;margin-top:4px}.week{padding:5px 12px}.card{min-height:0;margin-top:8px;padding:12px 12px 12px}.card .pr{margin-top:8px}.card .btns{margin-top:8px}.card img{top:26px}.macros{margin-top:6px}.macros>div{padding:6px 8px}.budget{margin-top:6px}.stats{bottom:56px}.tabs{bottom:8px;height:42px}.tabs b{width:30px;height:30px}
 .hero::before{right:-40vw;top:45%;width:120vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -137,16 +139,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
       <span class="week">See the whole week ›</span>
       <div class="card">
        <h4>Tonkotsu ramen</h4>
-       <div class="pl">Ramen Row</div><div class="walk">5 min walk</div>
+       <div class="pl">Ramen Row</div><div class="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M10.5 21l2-6-2.5-3 1.5-4 3.5 3h3M9.5 9l-3 3.5M12.5 15l3.5 6"/></svg>5 min</div>
        <div class="pr">$17.25 <small>incl. tax</small></div>
        <img src="ramen-tonkotsu-big.jpg" alt="">
        <div class="btns"><span>Order for 12:30 →</span><span>Swap</span></div>
       </div>
+      <div class="stats">
       <div class="macros" aria-label="Today: 690 of 750 calories, 32 of 40 grams protein">
        <div><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" stroke="#E7B55C" stroke-linecap="round" stroke-dasharray="86.7 94.2"/></svg><p style="margin:0"><b>690 <small>/ 750</small></b><span>Calories</span></p></div>
        <div><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" stroke="#216447" stroke-linecap="round" stroke-dasharray="75.4 94.2"/></svg><p style="margin:0"><b>32g <small>/ 40g</small></b><span>Protein</span></p></div>
       </div>
       <div class="budget" aria-label="Lunch budget this week: $43.45 of $75 spent"><p><span>Budget this week</span><span><b>$43.45</b> / $75</span></p><i></i></div>
+      </div>
       <div class="tabs"><b class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></b><b><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h2"/></svg></b><b><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 20h8M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></b><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></b></div>
      </div>
     </div>
